@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <meta name="description" content="An optical bench in the browser: trace 32 wavelengths of light through prisms, lenses and mirrors, and solve eight laser puzzles." />
+    <title>Photon Bench: optics lab and laser puzzles</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  </head>
+  <body>
+    <header>
+      <h1>Photon Bench</h1>
+      <div class="tabs" role="group" aria-label="Mode">
+        <button id="mode-sandbox" aria-pressed="true">Sandbox</button>
+        <button id="mode-puzzles" aria-pressed="false">Puzzles</button>
+      </div>
+      <div class="tools" role="toolbar" aria-label="Bench tools">
+        <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+        <label class="exposure">Exposure <input id="exposure" type="range" min="-3" max="3" step="0.1" value="0" /></label>
+        <button id="sound" aria-pressed="true" title="Chimes when a sensor lights up">Sound</button>
+        <button id="share" title="Copy a link that holds this bench">Copy link</button>
+        <button id="export" title="Save the view as an image">Export PNG</button>
+      </div>
+      <a href="https://github.com/yassinsolim/photon-bench-web">Source</a>
+    </header>
+    <nav id="sandbox" aria-label="Demos and parts">
+      <h2>Demos</h2>
+      <div id="presets" class="list"></div>
+      <div id="palette"></div>
+    </nav>
+    <nav id="puzzles" aria-label="Puzzles" hidden>
+      <h2>Levels</h2>
+      <div id="levels" class="list"></div>
+      <section id="level">
+        <h2 id="level-name"></h2>
+        <p id="level-goal"></p>
+        <ul id="targets" aria-label="Sensors"></ul>
+        <div class="row">
+          <button id="hint" aria-pressed="false">Show hint</button>
+          <button id="restart">Restart</button>
+        </div>
+        <p id="hint-text" hidden></p>
+      </section>
+    </nav>
+    <main>
+      <canvas id="light"></canvas>
+      <canvas id="bench" tabindex="0" aria-label="Optical bench. Tab from here to the part settings. Arrow keys move the selected part, square brackets turn it, Delete removes it."></canvas>
+      <p id="stats"></p>
+      <div id="zoom" role="group" aria-label="View">
+        <button id="zoom-out" aria-label="Zoom out">−</button>
+        <button id="fit" title="Show the whole bench (F)">Fit</button>
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <div id="win" role="status"></div>
+      <p id="message" role="status"></p>
+    </main>
+    <aside aria-label="Settings and telemetry">
+      <section id="inspector"></section>
+      <section id="telemetry">
+        <h2>Ray telemetry</h2>
+        <p id="probe-where"></p>
+        <dl id="probe"></dl>
+      </section>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
