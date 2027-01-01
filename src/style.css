@@ -33,7 +33,7 @@ button, select {
   white-space: nowrap;
 }
 button:hover:not(:disabled), select:hover { border-color: #515960; }
-button:active:not(:disabled) { background: #262a2e; }
+button:active:not(:disabled, [aria-pressed='true']) { background: #262a2e; }
 button:disabled { color: #6b7278; cursor: default; }
 button[aria-pressed='true'] { background: var(--on); border-color: var(--on); color: #0c0e10; }
 :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
@@ -73,7 +73,7 @@ nav h2:first-child { margin-top: 0; }
   background: none;
   border-color: transparent;
 }
-.list button:hover:not(:disabled) { background: var(--raised); border-color: transparent; }
+.list button:hover:not(:disabled, [aria-pressed='true']) { background: var(--raised); border-color: transparent; }
 .list button[aria-pressed='true'] { background: var(--on); }
 .list small { font-size: 13px; color: var(--dim); align-self: center; }
 .list button[aria-pressed='true'] small { color: #454c52; }

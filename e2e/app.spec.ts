@@ -79,7 +79,10 @@ test('opens all six demos from the list', async ({ page }) => {
   await page.screenshot({ path: `${SHOTS}/demo-blank.png` });
   for (const preset of PRESETS.filter((p) => p.id !== 'blank')) {
     await page.getByRole('button', { name: preset.name }).click();
-    await expect(page.locator(`[data-preset=${preset.id}]`)).toHaveAttribute('aria-pressed', 'true');
+    const row = page.locator(`[data-preset=${preset.id}]`);
+    await expect(row).toHaveAttribute('aria-pressed', 'true');
+    // The pointer still rests on the row: its dark text needs the light background.
+    await expect(row).toHaveCSS('background-color', await page.locator('#mode-sandbox').evaluate((b) => getComputedStyle(b).backgroundColor));
     await settle(page);
     expect(await parts(page)).toHaveLength(preset.parts.length);
     const seen = await light(page);
